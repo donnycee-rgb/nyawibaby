@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Nyawira 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f5d6d6; --rose: #e8a4a4; --dusty: #c97a9a;
+    --cream: #fdf6f0; --warm: #f0e6d8; --text: #5a3d3d; --light: #9e7272;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body {
+    background:var(--cream); font-family:'Jost',sans-serif; color:var(--text);
+    min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+
+  /* Petals */
+  .petals { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .petal { position:absolute; top:-40px; opacity:0; animation:fall linear infinite; }
+  @keyframes fall {
+    0%   { opacity:0; transform:translateY(0) rotate(0deg); }
+    10%  { opacity:0.55; }
+    90%  { opacity:0.35; }
+    100% { opacity:0; transform:translateY(112vh) rotate(400deg); }
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position:fixed; width:6px; height:6px; border-radius:50%;
+    pointer-events:none; z-index:9999; animation:spark 1.1s ease-out forwards;
+  }
+  @keyframes spark {
+    0%   { transform:scale(0) translate(0,0); opacity:1; }
+    100% { transform:scale(1) translate(var(--tx),var(--ty)); opacity:0; }
+  }
+
+  /* Scenes */
+  .scene {
+    display:none; position:relative; z-index:1;
+    min-height:100svh; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:clamp(28px,6vw,56px) clamp(20px,6vw,40px) clamp(40px,8vw,70px);
+    text-align:center;
+  }
+  .scene.active { display:flex; }
+
+  .f1 { opacity:0; animation:up 1s ease forwards 0.2s; }
+  .f2 { opacity:0; animation:up 1s ease forwards 0.7s; }
+  .f3 { opacity:0; animation:up 1s ease forwards 1.2s; }
+  .f4 { opacity:0; animation:up 1s ease forwards 1.8s; }
+  @keyframes up {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .eyebrow {
+    font-size:clamp(0.58rem,2.2vw,0.68rem);
+    letter-spacing:0.32em; text-transform:uppercase;
+    color:var(--dusty); font-weight:400; margin-bottom:14px;
+  }
+  h1,h2 { font-family:'Cormorant Garamond',serif; font-weight:300; }
+  h1 { font-size:clamp(2.4rem,10vw,5rem); line-height:1.06; }
+  h2 { font-size:clamp(1.9rem,7.5vw,3.6rem); line-height:1.15; }
+  h1 em,h2 em { font-style:italic; color:var(--dusty); }
+
+  .body-text {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1rem,3.8vw,1.28rem);
+    font-weight:300; line-height:1.9; max-width:520px; margin:0 auto;
+  }
+  .small-text {
+    font-size:clamp(0.68rem,2.5vw,0.78rem);
+    font-weight:300; color:var(--light); letter-spacing:0.08em;
+  }
+
+  .btn {
+    display:inline-block; margin-top:clamp(24px,5vw,36px);
+    padding:clamp(13px,3vw,15px) clamp(28px,7vw,38px);
+    border:1.5px solid var(--rose); border-radius:100px;
+    font-family:'Jost',sans-serif; font-size:clamp(0.68rem,2.4vw,0.74rem);
+    font-weight:400; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--dusty); background:transparent; cursor:pointer;
+    opacity:0; pointer-events:none; touch-action:manipulation; min-height:48px;
+    transition:background 0.3s, transform 0.2s;
+  }
+  .btn:active { transform:scale(0.97); background:var(--blush); }
+  .btn.visible { opacity:1; pointer-events:auto; transition:opacity 0.9s ease, background 0.3s, transform 0.2s; }
+
+  .divider { display:flex; align-items:center; gap:12px; margin:20px auto; width:fit-content; }
+  .divider::before,.divider::after { content:''; display:block; width:44px; height:1px; background:var(--rose); opacity:0.4; }
+  .divider span { color:var(--rose); }
+
+  /* Dots */
+  .dots {
+    position:fixed; right:14px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:9px; z-index:100;
+  }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--blush); border:1.5px solid var(--rose); transition:all 0.4s ease; }
+  .dot.done { background:var(--rose); }
+  .dot.active { background:var(--dusty); transform:scale(1.5); }
+
+  /* Scene 1 */
+  .envelope-wrap {
+    margin:clamp(24px,5vw,38px) auto clamp(14px,3vw,18px);
+    width:clamp(110px,30vw,140px); height:clamp(74px,20vw,94px);
+    cursor:pointer; animation:float 3s ease-in-out infinite; touch-action:manipulation;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .envelope-wrap svg { width:100%; height:100%; }
+
+  /* Scene 2 */
+  .ribbon { font-size:clamp(2.4rem,9vw,3.4rem); margin-bottom:6px; animation:pop 0.7s cubic-bezier(.36,.07,.19,.97) forwards; }
+  @keyframes pop { 0%{transform:scale(0) rotate(-15deg);} 70%{transform:scale(1.25) rotate(4deg);} 100%{transform:scale(1) rotate(0);} }
+
+  /* Scene 3 — Lullaby */
+  .lullaby-stage {
+    position:relative;
+    width:clamp(260px,78vw,360px); height:clamp(260px,78vw,360px);
+    margin:clamp(16px,4vw,26px) auto;
+  }
+  .orbit {
+    position:absolute; top:50%; left:50%; border-radius:50%;
+    border:1px solid rgba(232,164,164,0.22);
+    transform:translate(-50%,-50%); pointer-events:none;
+  }
+  .orbit-1 { width:clamp(148px,42vw,200px); height:clamp(148px,42vw,200px); animation:spin 12s linear infinite; }
+  .orbit-2 { width:clamp(208px,60vw,290px); height:clamp(208px,60vw,290px); animation:spin 20s linear infinite reverse; }
+  @keyframes spin { to{transform:translate(-50%,-50%) rotate(360deg);} }
+  .orbit-dot { position:absolute; width:7px; height:7px; border-radius:50%; background:var(--rose); opacity:0.5; top:-3.5px; left:50%; margin-left:-3.5px; }
+
+  .lullaby-orb {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:clamp(96px,27vw,130px); height:clamp(96px,27vw,130px);
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 38%, #fce8e8, #e8a4a4 60%, #c97a9a);
+    cursor:pointer; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:4px;
+    touch-action:manipulation; transition:transform 0.15s; z-index:2;
+    box-shadow:0 0 0 0 rgba(232,164,164,0.5);
+  }
+  .lullaby-orb:active { transform:translate(-50%,-50%) scale(0.92); }
+  .lullaby-orb.playing { animation:pulse-orb 1.8s ease-in-out infinite; }
+  @keyframes pulse-orb {
+    0%,100%{box-shadow:0 0 0 0 rgba(232,164,164,0.5);}
+    50%{box-shadow:0 0 0 22px rgba(232,164,164,0);}
+  }
+  .orb-icon { font-size:clamp(1.7rem,6vw,2.4rem); line-height:1; }
+  .orb-label { font-size:clamp(0.55rem,1.8vw,0.64rem); letter-spacing:0.14em; text-transform:uppercase; color:white; font-weight:300; opacity:0.9; }
+
+  .note { position:absolute; pointer-events:none; opacity:0; animation:noteFloat 3s ease-out forwards; z-index:3; font-size:clamp(1rem,4vw,1.5rem); }
+  @keyframes noteFloat {
+    0%   { opacity:0; transform:translate(0,0) scale(0.6) rotate(-10deg); }
+    20%  { opacity:1; }
+    80%  { opacity:0.7; }
+    100% { opacity:0; transform:translate(var(--nx),var(--ny)) scale(1.1) rotate(15deg); }
+  }
+
+  .lullaby-hint {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:clamp(0.88rem,3vw,1rem); color:var(--light); margin-top:4px;
+  }
+
+  /* Scene 4 */
+  .letter-card {
+    max-width:540px; width:100%; background:white; border-radius:20px;
+    padding:clamp(24px,6vw,42px) clamp(20px,6vw,46px);
+    box-shadow:0 4px 50px rgba(212,132,159,0.08);
+    border:1px solid rgba(232,164,164,0.15); text-align:left; margin:0 auto;
+  }
+  .letter-card p { font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,3.6vw,1.18rem); font-weight:300; line-height:1.95; }
+  .letter-card .sig { margin-top:22px; font-style:italic; font-size:clamp(0.95rem,3.2vw,1.05rem); color:var(--light); font-family:'Cormorant Garamond',serif; }
+
+  /* Scene 5 */
+  .poem-lines { max-width:460px; margin:24px auto 0; }
+  .poem-line {
+    font-family:'Cormorant Garamond',serif; font-size:clamp(0.98rem,3.5vw,1.18rem);
+    font-style:italic; font-weight:300; line-height:2.15;
+    opacity:0; transform:translateY(10px); transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .poem-line.show { opacity:1; transform:translateY(0); }
+
+  /* Scene 6 */
+  .wishes-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,3vw,16px); max-width:500px; width:100%; margin:24px auto; }
+  .wish-card {
+    background:white; border:1px solid rgba(232,164,164,0.2); border-radius:16px;
+    padding:clamp(14px,4vw,24px) clamp(12px,3.5vw,20px);
+    opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .wish-card.show { opacity:1; transform:translateY(0); }
+  .wish-card .wi { font-size:clamp(1.3rem,5vw,1.6rem); margin-bottom:7px; }
+  .wish-card .wt { font-size:clamp(0.58rem,2vw,0.7rem); letter-spacing:0.12em; text-transform:uppercase; color:var(--dusty); margin-bottom:4px; }
+  .wish-card .wd { font-family:'Cormorant Garamond',serif; font-size:clamp(0.82rem,3vw,0.97rem); font-weight:300; color:var(--light); line-height:1.5; }
+
+  /* Scene 7 */
+  .final-heart { font-size:clamp(3rem,12vw,5rem); margin-bottom:6px; animation:heartbeat 1.6s ease-in-out infinite; }
+  @keyframes heartbeat { 0%,100%{transform:scale(1);} 14%{transform:scale(1.22);} 28%{transform:scale(1);} 42%{transform:scale(1.14);} }
+
+  @keyframes burst {
+    0%   { opacity:1; transform:translate(0,0) rotate(0deg) scale(1); }
+    100% { opacity:0; transform:translate(var(--bx),var(--by)) rotate(700deg) scale(0.2); }
+  }
+
+  @media (max-width:380px) { .wishes-grid{grid-template-columns:1fr; max-width:260px;} .dots{display:none;} }
+  @media (max-width:480px) { .dots{right:8px;} .dot{width:6px;height:6px;} }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+<div class="dots" id="dots"></div>
+
+<!-- SCENE 1 -->
+<div class="scene active" id="scene-1">
+  <p class="eyebrow f1">Nyawira, you have a message 💌</p>
+  <h1 class="f2">Someone is<br>thinking of <em>you</em></h1>
+  <div class="envelope-wrap f3" id="open-envelope">
+    <svg viewBox="0 0 130 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="128" height="84" rx="9" fill="#fdf6f0" stroke="#e8a4a4" stroke-width="1.5"/>
+      <path d="M1 12 L65 52 L129 12" stroke="#e8a4a4" stroke-width="1.5"/>
+      <path d="M1 12 L46 48" stroke="#f5d6d6" stroke-width="1"/>
+      <path d="M129 12 L84 48" stroke="#f5d6d6" stroke-width="1"/>
+      <circle cx="65" cy="50" r="5" fill="#f5d6d6" opacity="0.7"/>
+    </svg>
+  </div>
+  <p class="small-text f4">✦ tap the envelope to open ✦</p>
+</div>
+
+<!-- SCENE 2 -->
+<div class="scene" id="scene-2">
+  <div class="ribbon f1">🎀</div>
+  <p class="eyebrow f1" style="animation-delay:0.4s">Oh Nyawira…</p>
+  <h1 class="f2">Congratulations<br>on your <em>little one</em></h1>
+  <div class="divider f3"><span>✿</span></div>
+  <p class="body-text f3" style="animation-delay:1.4s">The world just got a whole lot sweeter.<br>Baby Octavia has arrived. 🌸</p>
+  <button class="btn" id="btn-2">Continue →</button>
+</div>
+
+<!-- SCENE 3 — Lullaby -->
+<div class="scene" id="scene-3">
+  <p class="eyebrow f1">A lullaby for Octavia 🎵</p>
+  <h2 class="f2">Tap to play her<br><em>first song</em></h2>
+  <div class="lullaby-stage f3" id="lullaby-stage">
+    <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+    <div class="orbit orbit-2"><div class="orbit-dot"></div></div>
+    <div class="lullaby-orb" id="lullaby-orb">
+      <span class="orb-icon" id="orb-icon">🎵</span>
+      <span class="orb-label" id="orb-label">tap me</span>
+    </div>
+  </div>
+  <p class="lullaby-hint f4" id="lullaby-hint">tap the orb to play notes for Octavia</p>
+  <button class="btn" id="btn-3">Continue →</button>
+</div>
+
+<!-- SCENE 4 — Letter -->
+<div class="scene" id="scene-4">
+  <p class="eyebrow f1">A letter, just for you</p>
+  <div class="letter-card f2">
+    <p>Dear Nyawira, I hope this little surprise finds you wrapped in warmth and happiness. Becoming a mother is the most extraordinary thing — and you, of all people, deserve every single moment of joy that comes with it.</p>
+    <br>
+    <p>Octavia is so lucky to have you. She will grow up knowing what it means to be loved fiercely, to be held with gentleness, and to have a mother who would move mountains for her.</p>
+    <br>
+    <p>I am so proud of you. So, so proud.</p>
+    <p class="sig">— with all my love, Dennis 💕</p>
+  </div>
+  <button class="btn" id="btn-4">I have something for Octavia too →</button>
+</div>
+
+<!-- SCENE 5 — Poem -->
+<div class="scene" id="scene-5">
+  <p class="eyebrow f1">A poem for little Octavia 🌸</p>
+  <h2 class="f2"><em>Welcome, little one</em></h2>
+  <div class="poem-lines f3" id="poem-lines">
+    <div class="poem-line">Little Octavia, soft as the dawn,</div>
+    <div class="poem-line">a whole new world the moment you were born.</div>
+    <div class="poem-line">Your tiny hands, your sleepy sigh —</div>
+    <div class="poem-line">a thousand wishes floating by.</div>
+    <div class="poem-line">May flowers bloom wherever you roam,</div>
+    <div class="poem-line">and every path bring you gently home.</div>
+    <div class="poem-line">You are the sweetest gift of all,</div>
+    <div class="poem-line">a rose that bloomed this beautiful fall. 🌹</div>
+  </div>
+  <button class="btn" id="btn-5">One last thing →</button>
+</div>
+
+<!-- SCENE 6 — Wishes -->
+<div class="scene" id="scene-6">
+  <p class="eyebrow f1">Wishes for Octavia's journey</p>
+  <h2 class="f2">May she always<br>have <em>these things</em></h2>
+  <div class="wishes-grid f3">
+    <div class="wish-card"><div class="wi">🌿</div><div class="wt">Good health</div><div class="wd">A strong body and vibrant spirit through every season</div></div>
+    <div class="wish-card"><div class="wi">📚</div><div class="wt">Curiosity</div><div class="wd">A mind that asks questions and a heart that seeks wonder</div></div>
+    <div class="wish-card"><div class="wi">💛</div><div class="wt">Deep love</div><div class="wd">Friends who stay, family who shows up, a home full of laughter</div></div>
+    <div class="wish-card"><div class="wi">🌟</div><div class="wt">Big dreams</div><div class="wd">The courage to reach for everything she is meant to become</div></div>
+  </div>
+  <button class="btn" id="btn-6">Almost there… →</button>
+</div>
+
+<!-- SCENE 7 — Final -->
+<div class="scene" id="scene-7">
+  <div class="final-heart f1">💗</div>
+  <p class="eyebrow f2">From Dennis, with love</p>
+  <h1 class="f2" style="animation-delay:0.9s">Welcome to the<br>world, <em>Octavia</em></h1>
+  <div class="divider f3"><span>✿</span></div>
+  <p class="body-text f3" style="animation-delay:1.4s">And to her mama — Nyawira —<br>you are already the most wonderful mother.<br>This is just the beginning of something beautiful. 🌸</p>
+  <p class="small-text f4" style="margin-top:clamp(24px,5vw,36px); letter-spacing:0.22em;">✦ &nbsp;C O N G R A T U L A T I O N S&nbsp; ✦</p>
+</div>
+
+<script>
+// Petals
+const emojis=['🌸','🌷','✿','🌺','·','⟡'];
+const pCont=document.getElementById('petals');
+for(let i=0;i<18;i++){
+  const p=document.createElement('div'); p.className='petal';
+  p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(0.55+Math.random()*0.85)+'rem';
+  p.style.animationDuration=(8+Math.random()*11)+'s';
+  p.style.animationDelay=(Math.random()*14)+'s';
+  pCont.appendChild(p);
+}
+
+// Dots
+const dotsEl=document.getElementById('dots');
+for(let i=1;i<=7;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===1?' active':''); d.id='dot-'+i;
+  dotsEl.appendChild(d);
+}
+
+// Sparkles
+function spawnSparkles(x,y){
+  const cols=['#e8a4a4','#f5d6d6','#d4849f','#b8c9b0','#f9e0e0'];
+  for(let i=0;i<9;i++){
+    const s=document.createElement('div'); s.className='sparkle';
+    const angle=(Math.PI*2*i)/9+Math.random()*0.4;
+    const dist=18+Math.random()*42;
+    s.style.setProperty('--tx',Math.cos(angle)*dist+'px');
+    s.style.setProperty('--ty',Math.sin(angle)*dist+'px');
+    s.style.left=x+'px'; s.style.top=y+'px';
+    s.style.background=cols[Math.floor(Math.random()*cols.length)];
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1200);
+  }
+}
+document.addEventListener('click',e=>spawnSparkles(e.clientX,e.clientY));
+document.addEventListener('touchend',e=>{
+  if(e.changedTouches.length) spawnSparkles(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+});
+
+// Scene navigation
+let current=1;
+function goTo(n){
+  document.getElementById('scene-'+current).classList.remove('active');
+  document.getElementById('dot-'+current).classList.remove('active');
+  document.getElementById('dot-'+current).classList.add('done');
+  current=n;
+  document.getElementById('scene-'+n).classList.add('active');
+  document.getElementById('dot-'+n).classList.add('active');
+  window.scrollTo(0,0); onEnter(n);
+}
+function showBtn(id,delay){
+  setTimeout(()=>{ const b=document.getElementById(id); if(b) b.classList.add('visible'); },delay);
+}
+
+// Lullaby
+let audioCtx=null, tapCount=0, melodyIndex=0;
+const noteEmojis=['🎵','🎶','♪','♫','🌸','✨','💕','🎀'];
+const melody=[261.63,261.63,392,392,440,440,392,349.23,349.23,329.63,329.63,293.66,293.66,261.63];
+
+function getAudioCtx(){
+  if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+function playNote(freq,when,dur){
+  const ctx=getAudioCtx();
+  const osc=ctx.createOscillator(); const gain=ctx.createGain();
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.type='sine'; osc.frequency.setValueAtTime(freq,when);
+  gain.gain.setValueAtTime(0,when);
+  gain.gain.linearRampToValueAtTime(0.26,when+0.04);
+  gain.gain.exponentialRampToValueAtTime(0.001,when+dur-0.04);
+  osc.start(when); osc.stop(when+dur);
+}
+function spawnNote(){
+  const stage=document.getElementById('lullaby-stage');
+  const rect=stage.getBoundingClientRect();
+  const note=document.createElement('div'); note.className='note';
+  note.textContent=noteEmojis[Math.floor(Math.random()*noteEmojis.length)];
+  const nx=(Math.random()-0.5)*130;
+  const ny=-(60+Math.random()*110);
+  note.style.setProperty('--nx',nx+'px'); note.style.setProperty('--ny',ny+'px');
+  note.style.left=(rect.width/2+(Math.random()-0.5)*60)+'px';
+  note.style.top=(rect.height/2+(Math.random()-0.5)*40)+'px';
+  note.style.animationDuration=(2.2+Math.random()*1.2)+'s';
+  stage.appendChild(note); setTimeout(()=>note.remove(),3600);
+}
+function onOrbTap(){
+  tapCount++;
+  const orb=document.getElementById('lullaby-orb');
+  const hint=document.getElementById('lullaby-hint');
+  try{
+    const ctx=getAudioCtx();
+    playNote(melody[melodyIndex%melody.length],ctx.currentTime,0.52);
+    melodyIndex++;
+  }catch(e){}
+  spawnNote();
+  if(Math.random()>0.45) spawnNote();
+  orb.classList.add('playing');
+  document.getElementById('orb-icon').textContent='🎶';
+  document.getElementById('orb-label').textContent='playing…';
+  clearTimeout(orb._t);
+  orb._t=setTimeout(()=>{
+    orb.classList.remove('playing');
+    document.getElementById('orb-icon').textContent='🎵';
+    document.getElementById('orb-label').textContent='tap me';
+  },1100);
+  if(tapCount===1) hint.textContent='keep going… ♪';
+  if(tapCount===4) hint.textContent='Octavia loves this 🌸';
+  if(tapCount===7) hint.textContent='you\'re playing her lullaby 💕';
+  if(tapCount>=7) showBtn('btn-3',800);
+}
+document.getElementById('lullaby-orb').addEventListener('click',onOrbTap);
+
+// Confetti
+function launchConfetti(){
+  const pieces=['🌸','🌷','✨','💕','🌺','⭐','🎀','💗'];
+  const cx=window.innerWidth/2, cy=window.innerHeight/2;
+  for(let i=0;i<32;i++){
+    setTimeout(()=>{
+      const s=document.createElement('span');
+      s.textContent=pieces[Math.floor(Math.random()*pieces.length)];
+      const angle=Math.random()*Math.PI*2, dist=100+Math.random()*200;
+      s.style.setProperty('--bx',Math.cos(angle)*dist+'px');
+      s.style.setProperty('--by',Math.sin(angle)*dist-60+'px');
+      s.style.cssText+=`position:fixed;left:${cx}px;top:${cy}px;font-size:${0.9+Math.random()*0.8}rem;pointer-events:none;z-index:9998;animation:burst ${1.3+Math.random()}s ease-out forwards;`;
+      document.body.appendChild(s); setTimeout(()=>s.remove(),2400);
+    },i*60);
+  }
+}
+
+function onEnter(n){
+  if(n===2) showBtn('btn-2',2600);
+  if(n===3){
+    tapCount=0; melodyIndex=0;
+    document.getElementById('lullaby-hint').textContent='tap the orb to play notes for Octavia';
+  }
+  if(n===4) showBtn('btn-4',3000);
+  if(n===5){
+    const lines=document.querySelectorAll('.poem-line');
+    lines.forEach((l,i)=>setTimeout(()=>l.classList.add('show'),900+i*420));
+    showBtn('btn-5',900+lines.length*420+700);
+  }
+  if(n===6){
+    const cards=document.querySelectorAll('.wish-card');
+    cards.forEach((c,i)=>setTimeout(()=>c.classList.add('show'),900+i*360));
+    showBtn('btn-6',900+cards.length*360+600);
+  }
+  if(n===7) launchConfetti();
+}
+
+document.getElementById('open-envelope').addEventListener('click',()=>goTo(2));
+document.getElementById('btn-2').addEventListener('click',()=>goTo(3));
+document.getElementById('btn-3').addEventListener('click',()=>goTo(4));
+document.getElementById('btn-4').addEventListener('click',()=>goTo(5));
+document.getElementById('btn-5').addEventListener('click',()=>goTo(6));
+document.getElementById('btn-6').addEventListener('click',()=>goTo(7));
+
+onEnter(1);
+</script>
+</body>
+</html>
